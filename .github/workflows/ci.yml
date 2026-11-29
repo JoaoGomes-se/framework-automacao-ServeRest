@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 jobs:
@@ -54,6 +56,10 @@ jobs:
 
       - name: Executar suíte completa com cobertura e relatórios
         run: npm run test:coverage
+
+      - name: Publicar resumo dos resultados no Step Summary
+        if: always()
+        run: node .github/scripts/summarize-junit.js
 
       - name: Publicar relatórios de execução e cobertura
         if: always()
