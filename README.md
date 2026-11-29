@@ -19,6 +19,17 @@ O projeto é dividido em quatro camadas. Cada camada só conhece a que está log
 
 Detalhes e diagrama em [docs/arquitetura.md](docs/arquitetura.md).
 
+## Organização dos testes
+
+| Tipo | Pasta | Arquivos atuais |
+| --- | --- | --- |
+| Unitários | `tests/unitarios` | `apiConfig.test.js`, `context.test.js`, `logger.test.js`, `requestManager.test.js`, `utils.test.js` |
+| Funcionais | `tests/funcionais` | `01_login.test.js`, `02_usuarios.test.js`, `03_produtos.test.js`, `getUsuarios.test.js`, `postLogin.test.js` |
+| Contrato | `tests/contrato` | Ainda sem testes; pasta reservada para validações de contrato |
+| Integração | `tests/integracao` | `04_carrinhos.test.js` |
+
+Os testes unitários não chamam a API. Os testes funcionais e de integração usam a ServeRest configurada em `BASE_URL` (por padrão, `https://serverest.dev`). Os scripts por tipo usam `--runInBand` para executar sequencialmente.
+
 ## Como executar
 
 ```bash
@@ -26,6 +37,10 @@ git clone https://github.com/JoaoGomes-se/framework-automacao-ServeRest.git
 cd framework-automacao-ServeRest
 npm install
 npm test
+npm run test:unit
+npm run test:funcional
+npm run test:contrato
+npm run test:integracao
 ```
 
 ## Qualidade de código

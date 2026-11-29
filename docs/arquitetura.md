@@ -22,4 +22,4 @@ Testes chamam serviços; serviços chamam o núcleo; o núcleo lê configuraçã
 
 ## Organização atual
 
-O repositório já tinha testes em `tests/poc` e `tests/migration`, além de configuração e geradores de dados em `src/config` e `src/helpers`. Essa estrutura foi mantida. `src/services` e `src/core` são os pontos de extensão para a arquitetura; não foram criados serviços vazios nem migrados testes sem necessidade.
+Os testes estão organizados por tipo em `tests/unitarios`, `tests/funcionais`, `tests/contrato` e `tests/integracao`. Os serviços e o núcleo permanecem em `src/services` e `src/core`; utilitários e configuração permanecem em `src/helpers` e `src/config`.

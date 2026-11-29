@@ -5,9 +5,12 @@
   "main": "index.js",
   "scripts": {
     "test": "jest --runInBand --verbose",
-    "test:unit": "jest tests/unit --runInBand --verbose",
-    "test:poc": "jest tests/poc --runInBand --verbose",
-    "test:migration": "jest tests/migration --runInBand --verbose",
+    "test:unit": "jest tests/unitarios --runInBand --verbose",
+    "test:funcional": "jest tests/funcionais --runInBand --verbose",
+    "test:contrato": "jest tests/contrato --runInBand --verbose --passWithNoTests",
+    "test:integracao": "jest tests/integracao --runInBand --verbose",
+    "test:poc": "jest tests/funcionais/getUsuarios.test.js tests/funcionais/postLogin.test.js --runInBand --verbose",
+    "test:migration": "jest tests/funcionais/01_login.test.js tests/funcionais/02_usuarios.test.js tests/funcionais/03_produtos.test.js tests/integracao/04_carrinhos.test.js --runInBand --verbose",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write ."
