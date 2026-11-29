@@ -1,0 +1,73 @@
+name: CI - Automação ServeRest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  qualidade-e-unitarios:
+    name: Lint e Testes Unitários (Retorno Rápido)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar qualidade de código (ESLint)
+        run: npm run lint
+
+      - name: Executar testes unitários com cobertura
+        run: npm run test:unit:coverage
+
+  regressao-e-relatorios:
+    name: Smoke, Regressão Completa e Relatórios
+    runs-on: ubuntu-latest
+    needs: qualidade-e-unitarios
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar testes de fumaça (Smoke)
+        run: npm run test:smoke
+
+      - name: Executar suíte completa com cobertura e relatórios
+        run: npm run test:coverage
+
+      - name: Publicar resumo dos resultados no Step Summary
+        if: always()
+        run: node .github/scripts/summarize-junit.js
+
+      - name: Publicar relatórios de execução e cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-e-cobertura
+          path: |
+            reports/
+            coverage/
+            logs/
+          retention-days: 14
