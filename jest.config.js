@@ -1,6 +1,6 @@
 module.exports = {
   testEnvironment: "node",
   roots: ["<rootDir>/tests"],
-  testMatch: ["**/*.test.js"],
+  testMatch: ["**/tests/**/*.test.js"],
   testTimeout: 10000,
 };
