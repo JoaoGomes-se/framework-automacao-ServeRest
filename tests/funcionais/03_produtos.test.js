@@ -1,7 +1,9 @@
 const ProductService = require("../../src/services/productService");
+const UserService = require("../../src/services/userService");
+const AuthService = require("../../src/services/authService");
 const RequestManager = require("../../src/core/requestManager");
 const TestContext = require("../../src/core/context");
-const { generateUniqueProductName } = require("../../src/helpers/utils");
+const { generateUniqueProductName, generateUniqueEmail } = require("../../src/helpers/utils");
 
 describe("Módulo 3 - Produtos (/produtos)", () => {
   beforeAll(async () => {
@@ -118,5 +120,53 @@ describe("Módulo 3 - Produtos (/produtos)", () => {
     ).expect(400);
 
     expect(resDuplicado.body).toHaveProperty("message", "Já existe produto com esse nome");
+  });
+
+  it("Deve rejeitar o cadastro de produto com preço inválido (status 400)", async () => {
+    const produtoInvalido = {
+      nome: generateUniqueProductName(),
+      preco: -10,
+      descricao: "Teclado com preço negativo",
+      quantidade: 5,
+    };
+
+    const response = await ProductService.cadastrar(
+      produtoInvalido,
+      TestContext.get("authToken")
+    ).expect(400);
+
+    expect(response.body).toHaveProperty("preco", "preco deve ser um número positivo");
+  });
+
+  it("Deve rejeitar o cadastro de produto por usuário não administrador (status 403)", async () => {
+    const authService = new AuthService();
+    const emailComum = generateUniqueEmail();
+    const userRes = await UserService.cadastrar({
+      nome: "Usuario Comum QA",
+      email: emailComum,
+      password: "senhaSegura123",
+      administrador: "false",
+    }).expect(201);
+
+    const loginRes = await authService
+      .login({
+        email: emailComum,
+        password: "senhaSegura123",
+      })
+      .expect(200);
+
+    const tokenComum = loginRes.body.authorization;
+
+    const produtoTentativa = {
+      nome: generateUniqueProductName(),
+      preco: 150,
+      descricao: "Tentativa de cadastro sem permissão",
+      quantidade: 10,
+    };
+
+    const response = await ProductService.cadastrar(produtoTentativa, tokenComum).expect(403);
+    expect(response.body).toHaveProperty("message", "Rota exclusiva para administradores");
+
+    await UserService.excluir(userRes.body._id);
   });
 });
