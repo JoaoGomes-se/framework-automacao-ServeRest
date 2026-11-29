@@ -11,6 +11,9 @@
     "test:integracao": "jest tests/integracao --runInBand --verbose",
     "test:poc": "jest tests/funcionais/getUsuarios.test.js tests/funcionais/postLogin.test.js --runInBand --verbose",
     "test:migration": "jest tests/funcionais/01_login.test.js tests/funcionais/02_usuarios.test.js tests/funcionais/03_produtos.test.js tests/integracao/04_carrinhos.test.js --runInBand --verbose",
+    "test:smoke": "jest tests/funcionais/01_login.test.js tests/funcionais/02_usuarios.test.js --runInBand --verbose",
+    "test:regressao": "jest --runInBand --verbose",
+    "test:regression": "jest --runInBand --verbose",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write ."
