@@ -10,7 +10,9 @@
     "test:migration": "jest tests/migration --runInBand --verbose",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "schema:update": "node src/helpers/fetchSchema.js",
+    "test:e2e": "jest tests/e2e --runInBand --verbose"
   },
   "keywords": [
     "qa",
