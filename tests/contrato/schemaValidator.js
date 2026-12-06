@@ -19,7 +19,6 @@ function expectResponseSchema(response, schema, label) {
   const result = validateSchema(response.body, schema);
   const details = result.errors.map((error) => `${error.path} ${error.message}`).join("; ");
 
-  expect(result.valid).toBe(true);
   if (!result.valid) {
     throw new Error(`${label} não corresponde ao esquema: ${details}`);
   }

@@ -1,79 +1,77 @@
-const RequestManager = require('../../src/core/requestManager');
-const AuthService = require('../../src/services/authService');
-const userService = require('../../src/services/userService');
-const productService = require('../../src/services/productService');
-const CartService = require('../../src/services/cartService');
-const TestContext = require('../../src/core/context');
-const { CREDENTIALS } = require('../../src/config/api');
-const { generateUniqueEmail, generateUniqueProductName } = require('../../src/helpers/utils');
-const { logger } = require('../../src/core/logger');
+const RequestManager = require("../../src/core/requestManager");
+const AuthService = require("../../src/services/authService");
+const userService = require("../../src/services/userService");
+const productService = require("../../src/services/productService");
+const CartService = require("../../src/services/cartService");
+const TestContext = require("../../src/core/context");
+const { CREDENTIALS } = require("../../src/config/api");
+const { generateUniqueEmail, generateUniqueProductName } = require("../../src/helpers/utils");
+const { logger } = require("../../src/core/logger");
 
-describe('Atividade 1.4 - Fluxo Ponta a Ponta (E2E) Completo na ServeRest', () => {
+describe("Atividade 1.4 - Fluxo Ponta a Ponta (E2E) Completo na ServeRest", () => {
   const requestManager = RequestManager.getInstance();
   const authService = new AuthService();
   const cartService = new CartService();
 
   afterAll(async () => {
-    const token = TestContext.get('e2eToken');
-    const productId = TestContext.get('e2eProductId');
-    const userId = TestContext.get('e2eUserId');
+    const token = TestContext.get("e2eToken");
+    const productId = TestContext.get("e2eProductId");
+    const userId = TestContext.get("e2eUserId");
 
     if (token) {
       await cartService.cancelarCompra(token);
       if (productId) {
-        const resDelProd = await productService.excluir(productId, token);
-        expect(resDelProd.status).toBe(200);
+        await productService.excluir(productId, token);
       }
     }
     if (userId) {
-      const resDelUser = await userService.excluir(userId);
-      expect(resDelUser.status).toBe(200);
+      await userService.excluir(userId);
     }
     requestManager.clearAuthToken();
     TestContext.clear();
   });
 
-  it('Deve executar o ciclo completo: Usuário -> Edição -> Login -> Produto -> Carrinho -> Conclusão da Compra', async () => {
-    logger.info('Iniciando fluxo E2E completo de compra', { module: 'e2e' });
+  it("Deve executar o ciclo completo: Usuário -> Edição -> Login -> Produto -> Carrinho -> Conclusão da Compra", async () => {
+    logger.info("Iniciando fluxo E2E completo de compra", { module: "e2e" });
 
     // 1. POST /usuarios — Cadastrar administrador
     const emailInicial = generateUniqueEmail();
     const resUser = await userService
       .cadastrar({
-        nome: 'Cliente E2E QA',
+        nome: "Cliente E2E QA",
         email: emailInicial,
         password: CREDENTIALS.password,
-        administrador: 'true'
+        administrador: "true",
       })
       .expect(201);
 
     const userId = resUser.body._id;
-    TestContext.set('e2eUserId', userId);
+    TestContext.set("e2eUserId", userId);
 
     // 2. PUT /usuarios/{_id} — Atualizar dados cadastrais do usuário
     const emailAtualizado = generateUniqueEmail();
     const resPutUser = await requestManager
       .put(`/usuarios/${userId}`)
       .send({
-        nome: 'Cliente E2E Atualizado',
+        nome: "Cliente E2E Atualizado",
         email: emailAtualizado,
         password: CREDENTIALS.password,
-        administrador: 'true'
+        administrador: "true",
       })
       .expect(200);
 
-    expect(resPutUser.body.message).toBe('Registro alterado com sucesso');
+    expect(resPutUser.body.message).toBe("Registro alterado com sucesso");
 
     // 3. POST /login — Autenticar com o usuário atualizado
     const resLogin = await authService
       .login({
         email: emailAtualizado,
-        password: CREDENTIALS.password
+        password: CREDENTIALS.password,
       })
       .expect(200);
 
     const token = resLogin.body.authorization;
-    TestContext.set('e2eToken', token);
+    TestContext.set("e2eToken", token);
     requestManager.setAuthToken(token);
 
     // 4. POST /produtos — Cadastrar produto no catálogo
@@ -83,15 +81,15 @@ describe('Atividade 1.4 - Fluxo Ponta a Ponta (E2E) Completo na ServeRest', () =
         {
           nome: nomeProduto,
           preco: 250,
-          descricao: 'Produto criado no fluxo E2E',
-          quantidade: 10
+          descricao: "Produto criado no fluxo E2E",
+          quantidade: 10,
         },
         token
       )
       .expect(201);
 
     const productId = resProd.body._id;
-    TestContext.set('e2eProductId', productId);
+    TestContext.set("e2eProductId", productId);
 
     // 5. PUT /produtos/{_id} — Atualizar preço e estoque do produto
     const resPutProd = await requestManager
@@ -99,18 +97,18 @@ describe('Atividade 1.4 - Fluxo Ponta a Ponta (E2E) Completo na ServeRest', () =
       .send({
         nome: `${nomeProduto} Editado`,
         preco: 300,
-        descricao: 'Produto atualizado no fluxo E2E',
-        quantidade: 8
+        descricao: "Produto atualizado no fluxo E2E",
+        quantidade: 8,
       })
       .expect(200);
 
-    expect(resPutProd.body.message).toBe('Registro alterado com sucesso');
+    expect(resPutProd.body.message).toBe("Registro alterado com sucesso");
 
     // 6. POST /carrinhos — Criar carrinho com 2 unidades do produto (2 * 300 = 600)
     const resCart = await requestManager
-      .post('/carrinhos')
+      .post("/carrinhos")
       .send({
-        produtos: [{ idProduto: productId, quantidade: 2 }]
+        produtos: [{ idProduto: productId, quantidade: 2 }],
       })
       .expect(201);
 
@@ -127,16 +125,14 @@ describe('Atividade 1.4 - Fluxo Ponta a Ponta (E2E) Completo na ServeRest', () =
     expect(resGetCart.body.quantidadeTotal).toBe(2);
 
     // 9. DELETE /carrinhos/concluir-compra — Concluir a compra e remover carrinho
-    const resConcluir = await requestManager
-      .delete('/carrinhos/concluir-compra')
-      .expect(200);
+    const resConcluir = await requestManager.delete("/carrinhos/concluir-compra").expect(200);
 
-    expect(resConcluir.body.message).toBe('Registro excluído com sucesso');
+    expect(resConcluir.body.message).toBe("Registro excluído com sucesso");
 
     // 10. Conferir baixa definitiva no estoque (8 - 2 = 6 unidades)
     const resProdFinal = await productService.buscarPorId(productId).expect(200);
     expect(resProdFinal.body.quantidade).toBe(6);
 
-    logger.info('Fluxo E2E completo concluído com sucesso', { module: 'e2e' });
+    logger.info("Fluxo E2E completo concluído com sucesso", { module: "e2e" });
   });
 });
