@@ -1,0 +1,616 @@
+{
+  "geradoEm": "2026-12-06T18:38:31.986Z",
+  "origem": "https://serverest.dev/swagger.json",
+  "titulo": "ServeRest",
+  "versao": "3.5.1",
+  "totalRotas": 9,
+  "operacoes": [
+    {
+      "operacao": "POST /login",
+      "statusDocumentados": ["200", "400", "401", "413", "415", "429"],
+      "possuiRequestBody": true
+    },
+    {
+      "operacao": "GET /usuarios",
+      "statusDocumentados": ["200", "400", "429"],
+      "possuiRequestBody": false
+    },
+    {
+      "operacao": "POST /usuarios",
+      "statusDocumentados": ["201", "400", "413", "415", "429"],
+      "possuiRequestBody": true
+    },
+    {
+      "operacao": "GET /usuarios/{_id}",
+      "statusDocumentados": ["200", "400", "429"],
+      "possuiRequestBody": false
+    },
+    {
+      "operacao": "DELETE /usuarios/{_id}",
+      "statusDocumentados": ["200", "400", "429"],
+      "possuiRequestBody": false
+    },
+    {
+      "operacao": "PUT /usuarios/{_id}",
+      "statusDocumentados": ["200", "201", "400", "413", "415", "429"],
+      "possuiRequestBody": true
+    },
+    {
+      "operacao": "GET /produtos",
+      "statusDocumentados": ["200", "400", "429"],
+      "possuiRequestBody": false
+    },
+    {
+      "operacao": "POST /produtos",
+      "statusDocumentados": ["201", "400", "401", "403", "413", "415", "429"],
+      "possuiRequestBody": true
+    },
+    {
+      "operacao": "GET /produtos/{_id}",
+      "statusDocumentados": ["200", "400", "429"],
+      "possuiRequestBody": false
+    },
+    {
+      "operacao": "DELETE /produtos/{_id}",
+      "statusDocumentados": ["200", "400", "401", "403", "429"],
+      "possuiRequestBody": false
+    },
+    {
+      "operacao": "PUT /produtos/{_id}",
+      "statusDocumentados": ["200", "201", "400", "401", "403", "413", "415", "429"],
+      "possuiRequestBody": true
+    },
+    {
+      "operacao": "GET /carrinhos",
+      "statusDocumentados": ["200", "400", "429"],
+      "possuiRequestBody": false
+    },
+    {
+      "operacao": "POST /carrinhos",
+      "statusDocumentados": ["201", "400", "401", "413", "415", "429"],
+      "possuiRequestBody": true
+    },
+    {
+      "operacao": "GET /carrinhos/{_id}",
+      "statusDocumentados": ["200", "400", "429"],
+      "possuiRequestBody": false
+    },
+    {
+      "operacao": "DELETE /carrinhos/concluir-compra",
+      "statusDocumentados": ["200", "401", "429"],
+      "possuiRequestBody": false
+    },
+    {
+      "operacao": "DELETE /carrinhos/cancelar-compra",
+      "statusDocumentados": ["200", "401", "429"],
+      "possuiRequestBody": false
+    }
+  ],
+  "schemasComponentes": {
+    "nomeUsuario": {
+      "type": "string",
+      "minLength": 1,
+      "example": "Fulano da Silva"
+    },
+    "emailBeltrano": {
+      "type": "string",
+      "format": "email",
+      "example": "beltrano@qa.com.br"
+    },
+    "emailFulano": {
+      "type": "string",
+      "format": "email",
+      "example": "fulano@qa.com"
+    },
+    "password": {
+      "type": "string",
+      "minLength": 1,
+      "example": "teste"
+    },
+    "administrador": {
+      "type": "string",
+      "enum": ["true", "false"],
+      "example": "true"
+    },
+    "_idUsuario": {
+      "type": "string",
+      "example": "0uxuPY0cbmQhpEz1"
+    },
+    "nomeProduto1": {
+      "type": "string",
+      "minLength": 1,
+      "example": "Logitech MX Vertical"
+    },
+    "precoProduto1": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "example": 470
+    },
+    "descricaoProduto1": {
+      "type": "string",
+      "minLength": 1,
+      "example": "Mouse"
+    },
+    "quantidadeProduto1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "example": 381
+    },
+    "_idProduto1": {
+      "type": "string",
+      "example": "BeeJh5lz3k6kSIzA"
+    },
+    "arrayProduto": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string"
+        },
+        "preco": {
+          "type": "integer"
+        },
+        "descricao": {
+          "type": "string"
+        },
+        "quantidade": {
+          "type": "integer"
+        },
+        "_id": {
+          "type": "string"
+        }
+      }
+    },
+    "requestBodyUsuarios": {
+      "type": "object",
+      "required": ["nome", "email", "password", "administrador"],
+      "additionalProperties": false,
+      "properties": {
+        "nome": {
+          "$ref": "#/components/schemas/nomeUsuario"
+        },
+        "email": {
+          "$ref": "#/components/schemas/emailBeltrano"
+        },
+        "password": {
+          "$ref": "#/components/schemas/password"
+        },
+        "administrador": {
+          "$ref": "#/components/schemas/administrador"
+        }
+      }
+    },
+    "requestBodyLogin": {
+      "type": "object",
+      "required": ["email", "password"],
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "$ref": "#/components/schemas/emailFulano"
+        },
+        "password": {
+          "$ref": "#/components/schemas/password"
+        }
+      }
+    },
+    "requestBodyProduto": {
+      "type": "object",
+      "required": ["nome", "preco", "descricao", "quantidade"],
+      "additionalProperties": false,
+      "properties": {
+        "nome": {
+          "$ref": "#/components/schemas/nomeProduto1"
+        },
+        "preco": {
+          "$ref": "#/components/schemas/precoProduto1"
+        },
+        "descricao": {
+          "$ref": "#/components/schemas/descricaoProduto1"
+        },
+        "quantidade": {
+          "$ref": "#/components/schemas/quantidadeProduto1"
+        }
+      }
+    },
+    "requestBodyCarrinho": {
+      "type": "object",
+      "required": ["produtos"],
+      "additionalProperties": false,
+      "properties": {
+        "produtos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["idProduto", "quantidade"],
+            "additionalProperties": false,
+            "properties": {
+              "idProduto": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantidade": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "example": [
+            {
+              "idProduto": "BeeJh5lz3k6kSIzA",
+              "quantidade": 1
+            },
+            {
+              "idProduto": "K6leHdftCeOJj8BJ",
+              "quantidade": 3
+            }
+          ]
+        }
+      }
+    },
+    "getUsuarios": {
+      "type": "object",
+      "properties": {
+        "quantidade": {
+          "type": "number",
+          "example": 1
+        },
+        "usuarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nome": {
+                "$ref": "#/components/schemas/nomeUsuario"
+              },
+              "email": {
+                "$ref": "#/components/schemas/emailBeltrano"
+              },
+              "password": {
+                "$ref": "#/components/schemas/password"
+              },
+              "administrador": {
+                "$ref": "#/components/schemas/administrador"
+              },
+              "_id": {
+                "$ref": "#/components/schemas/_idUsuario"
+              }
+            }
+          }
+        }
+      }
+    },
+    "getUsuariosId": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "$ref": "#/components/schemas/nomeUsuario"
+        },
+        "email": {
+          "$ref": "#/components/schemas/emailBeltrano"
+        },
+        "password": {
+          "$ref": "#/components/schemas/password"
+        },
+        "administrador": {
+          "$ref": "#/components/schemas/administrador"
+        },
+        "_id": {
+          "$ref": "#/components/schemas/_idUsuario"
+        }
+      }
+    },
+    "getProdutos": {
+      "type": "object",
+      "properties": {
+        "quantidade": {
+          "type": "number",
+          "example": 2
+        },
+        "produtos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/arrayProduto"
+          },
+          "example": [
+            {
+              "nome": "Logitech MX Vertical",
+              "preco": 470,
+              "descricao": "Mouse",
+              "quantidade": 381,
+              "_id": "BeeJh5lz3k6kSIzA"
+            },
+            {
+              "nome": "Samsung 60 polegadas",
+              "preco": 5240,
+              "descricao": "TV",
+              "quantidade": 49977,
+              "_id": "K6leHdftCeOJj8BJ"
+            }
+          ]
+        }
+      }
+    },
+    "getProdutosId": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "$ref": "#/components/schemas/nomeProduto1"
+        },
+        "preco": {
+          "$ref": "#/components/schemas/precoProduto1"
+        },
+        "descricao": {
+          "$ref": "#/components/schemas/descricaoProduto1"
+        },
+        "quantidade": {
+          "$ref": "#/components/schemas/quantidadeProduto1"
+        },
+        "_id": {
+          "$ref": "#/components/schemas/_idProduto1"
+        }
+      }
+    },
+    "getCarrinhos": {
+      "type": "object",
+      "properties": {
+        "quantidade": {
+          "type": "number",
+          "example": 1
+        },
+        "carrinhos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "produtos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "idProduto": {
+                      "type": "string"
+                    },
+                    "quantidade": {
+                      "type": "integer"
+                    },
+                    "precoUnitario": {
+                      "type": "integer"
+                    }
+                  },
+                  "example": [
+                    {
+                      "idProduto": "BeeJh5lz3k6kSIzA",
+                      "quantidade": 1,
+                      "precoUnitario": 470
+                    },
+                    {
+                      "idProduto": "K6leHdftCeOJj8BJ",
+                      "quantidade": 2,
+                      "precoUnitario": 5240
+                    }
+                  ]
+                }
+              },
+              "precoTotal": {
+                "type": "integer",
+                "example": 10950
+              },
+              "quantidadeTotal": {
+                "type": "integer",
+                "example": 3
+              },
+              "idUsuario": {
+                "type": "string",
+                "example": "0uxuPY0cbmQhpEz1"
+              },
+              "_id": {
+                "type": "string",
+                "example": "aFOUqntef4iaOwWfg"
+              }
+            }
+          }
+        }
+      }
+    },
+    "getCarrinhosId": {
+      "type": "object",
+      "properties": {
+        "produtos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "idProduto": {
+                "type": "string"
+              },
+              "quantidade": {
+                "type": "integer"
+              },
+              "precoUnitario": {
+                "type": "integer"
+              }
+            },
+            "example": [
+              {
+                "idProduto": "BeeJh5lz3k6kSIzA",
+                "quantidade": 2,
+                "precoUnitario": 470
+              },
+              {
+                "idProduto": "K6leHdftCeOJj8BJ",
+                "quantidade": 1,
+                "precoUnitario": 5240
+              }
+            ]
+          }
+        },
+        "precoTotal": {
+          "type": "integer",
+          "example": 6180
+        },
+        "quantidadeTotal": {
+          "type": "integer",
+          "example": 3
+        },
+        "idUsuario": {
+          "type": "string",
+          "example": "0uxuPY0cbmQhpEz1"
+        },
+        "_id": {
+          "type": "string",
+          "example": "qbMqntef4iTOwWfg"
+        }
+      }
+    },
+    "cadastroComSucesso": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Cadastro realizado com sucesso"
+        },
+        "_id": {
+          "type": "string",
+          "example": "jogfODIlXsqxNFS2"
+        }
+      }
+    },
+    "loginComSucesso": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Login realizado com sucesso"
+        },
+        "authorization": {
+          "type": "string",
+          "example": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNTg5NzU4NzQ2LCJleHAiOjE1ODk3Njg3NDZ9.B6TASHV8k9xBerz4NSeFBlAZGSDhZlqESt767M0567I"
+        }
+      }
+    },
+    "alteradoComSucesso": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Registro alterado com sucesso"
+        }
+      }
+    },
+    "errorEmailJaUtilizado": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Este email já está sendo usado"
+        }
+      }
+    },
+    "errorEmailSenhaInvalidos": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Email e/ou senha inválidos"
+        }
+      }
+    },
+    "naoPermitidoExcluirUsuarioComCarrinho": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Não é permitido excluir usuário com carrinho cadastrado"
+        },
+        "idCarrinho": {
+          "type": "string",
+          "example": "qbMqntef4iTOwWfg"
+        }
+      }
+    },
+    "naoPermitidoExcluirProdutoDeCarrinho": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Não é permitido excluir produto que faz parte de carrinho"
+        },
+        "idCarrinho": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "example": "qbMqntef4iTOwWfg, yILJY1eaAUC6hyRc"
+          }
+        }
+      }
+    },
+    "existeProdutoComEsseNome": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Já existe produto com esse nome"
+        }
+      }
+    },
+    "tokenAusenteInvalidoExpirado": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Token de acesso ausente, inválido, expirado ou usuário do token não existe mais"
+        }
+      }
+    },
+    "rotaParaAdministradores": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Rota exclusiva para administradores"
+        }
+      }
+    },
+    "mensagensDeErro": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "corpoGrandeDemais": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Payload too large"
+        }
+      }
+    },
+    "corpoNaoSuportado": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "charset": {
+          "type": "string"
+        },
+        "encoding": {
+          "type": "string"
+        }
+      }
+    },
+    "limiteDeRequisicoes": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "Foi detectado comportamento equivalente a teste de carga, não execute teste de carga nesse ambiente. Leia a documentação: https://github.com/ServeRest/ServeRest#teste-de-carga"
+        }
+      }
+    }
+  }
+}

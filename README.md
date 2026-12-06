@@ -21,12 +21,12 @@ Detalhes e diagrama em [docs/arquitetura.md](docs/arquitetura.md).
 
 ## Organização dos testes
 
-| Tipo | Pasta | Arquivos atuais |
-| --- | --- | --- |
-| Unitários | `tests/unitarios` | `apiConfig.test.js`, `context.test.js`, `logger.test.js`, `requestManager.test.js`, `utils.test.js` |
+| Tipo       | Pasta              | Arquivos atuais                                                                                              |
+| ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Unitários  | `tests/unitarios`  | `apiConfig.test.js`, `context.test.js`, `logger.test.js`, `requestManager.test.js`, `utils.test.js`          |
 | Funcionais | `tests/funcionais` | `01_login.test.js`, `02_usuarios.test.js`, `03_produtos.test.js`, `getUsuarios.test.js`, `postLogin.test.js` |
-| Contrato | `tests/contrato` | Ainda sem testes; pasta reservada para validações de contrato |
-| Integração | `tests/integracao` | `04_carrinhos.test.js` |
+| Contrato   | `tests/contrato`   | Ainda sem testes; pasta reservada para validações de contrato                                                |
+| Integração | `tests/integracao` | `04_carrinhos.test.js`                                                                                       |
 
 Os testes unitários não chamam a API. Os testes funcionais e de integração usam a ServeRest configurada em `BASE_URL` (por padrão, `https://serverest.dev`). Os scripts por tipo usam `--runInBand` para executar sequencialmente.
 
