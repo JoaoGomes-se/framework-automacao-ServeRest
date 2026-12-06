@@ -172,10 +172,7 @@ describe("Contratos da API ServeRest", () => {
   describe("Carrinhos", () => {
     it("valida o esquema de criação com produto disponível", async () => {
       const response = await cartService
-        .cadastrar(
-          { produtos: [{ idProduto: productId, quantidade: 1 }] },
-          buyerToken
-        )
+        .cadastrar({ produtos: [{ idProduto: productId, quantidade: 1 }] }, buyerToken)
         .expect(201);
       expectResponseSchema(response, schemas.cartCreated, "Criação de carrinho");
     });
@@ -202,7 +199,9 @@ describe("Contratos da API ServeRest", () => {
     const result = validateSchema(respostaMalformada, schemas.loginSuccess);
     expect(result.valid).toBe(false);
     expect(result.errors).toEqual(
-      expect.arrayContaining([expect.objectContaining({ message: expect.stringContaining("string") })])
+      expect.arrayContaining([
+        expect.objectContaining({ message: expect.stringContaining("string") }),
+      ])
     );
   });
 });

@@ -9,9 +9,7 @@ const CONFIG_ENV_KEYS = [
 ];
 
 function loadApiConfig(envOverrides = {}) {
-  const previousEnv = Object.fromEntries(
-    CONFIG_ENV_KEYS.map((key) => [key, process.env[key]])
-  );
+  const previousEnv = Object.fromEntries(CONFIG_ENV_KEYS.map((key) => [key, process.env[key]]));
 
   try {
     CONFIG_ENV_KEYS.forEach((key) => delete process.env[key]);

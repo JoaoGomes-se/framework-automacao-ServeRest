@@ -7,168 +7,82 @@
   "operacoes": [
     {
       "operacao": "POST /login",
-      "statusDocumentados": [
-        "200",
-        "400",
-        "401",
-        "413",
-        "415",
-        "429"
-      ],
+      "statusDocumentados": ["200", "400", "401", "413", "415", "429"],
       "possuiRequestBody": true
     },
     {
       "operacao": "GET /usuarios",
-      "statusDocumentados": [
-        "200",
-        "400",
-        "429"
-      ],
+      "statusDocumentados": ["200", "400", "429"],
       "possuiRequestBody": false
     },
     {
       "operacao": "POST /usuarios",
-      "statusDocumentados": [
-        "201",
-        "400",
-        "413",
-        "415",
-        "429"
-      ],
+      "statusDocumentados": ["201", "400", "413", "415", "429"],
       "possuiRequestBody": true
     },
     {
       "operacao": "GET /usuarios/{_id}",
-      "statusDocumentados": [
-        "200",
-        "400",
-        "429"
-      ],
+      "statusDocumentados": ["200", "400", "429"],
       "possuiRequestBody": false
     },
     {
       "operacao": "DELETE /usuarios/{_id}",
-      "statusDocumentados": [
-        "200",
-        "400",
-        "429"
-      ],
+      "statusDocumentados": ["200", "400", "429"],
       "possuiRequestBody": false
     },
     {
       "operacao": "PUT /usuarios/{_id}",
-      "statusDocumentados": [
-        "200",
-        "201",
-        "400",
-        "413",
-        "415",
-        "429"
-      ],
+      "statusDocumentados": ["200", "201", "400", "413", "415", "429"],
       "possuiRequestBody": true
     },
     {
       "operacao": "GET /produtos",
-      "statusDocumentados": [
-        "200",
-        "400",
-        "429"
-      ],
+      "statusDocumentados": ["200", "400", "429"],
       "possuiRequestBody": false
     },
     {
       "operacao": "POST /produtos",
-      "statusDocumentados": [
-        "201",
-        "400",
-        "401",
-        "403",
-        "413",
-        "415",
-        "429"
-      ],
+      "statusDocumentados": ["201", "400", "401", "403", "413", "415", "429"],
       "possuiRequestBody": true
     },
     {
       "operacao": "GET /produtos/{_id}",
-      "statusDocumentados": [
-        "200",
-        "400",
-        "429"
-      ],
+      "statusDocumentados": ["200", "400", "429"],
       "possuiRequestBody": false
     },
     {
       "operacao": "DELETE /produtos/{_id}",
-      "statusDocumentados": [
-        "200",
-        "400",
-        "401",
-        "403",
-        "429"
-      ],
+      "statusDocumentados": ["200", "400", "401", "403", "429"],
       "possuiRequestBody": false
     },
     {
       "operacao": "PUT /produtos/{_id}",
-      "statusDocumentados": [
-        "200",
-        "201",
-        "400",
-        "401",
-        "403",
-        "413",
-        "415",
-        "429"
-      ],
+      "statusDocumentados": ["200", "201", "400", "401", "403", "413", "415", "429"],
       "possuiRequestBody": true
     },
     {
       "operacao": "GET /carrinhos",
-      "statusDocumentados": [
-        "200",
-        "400",
-        "429"
-      ],
+      "statusDocumentados": ["200", "400", "429"],
       "possuiRequestBody": false
     },
     {
       "operacao": "POST /carrinhos",
-      "statusDocumentados": [
-        "201",
-        "400",
-        "401",
-        "413",
-        "415",
-        "429"
-      ],
+      "statusDocumentados": ["201", "400", "401", "413", "415", "429"],
       "possuiRequestBody": true
     },
     {
       "operacao": "GET /carrinhos/{_id}",
-      "statusDocumentados": [
-        "200",
-        "400",
-        "429"
-      ],
+      "statusDocumentados": ["200", "400", "429"],
       "possuiRequestBody": false
     },
     {
       "operacao": "DELETE /carrinhos/concluir-compra",
-      "statusDocumentados": [
-        "200",
-        "401",
-        "429"
-      ],
+      "statusDocumentados": ["200", "401", "429"],
       "possuiRequestBody": false
     },
     {
       "operacao": "DELETE /carrinhos/cancelar-compra",
-      "statusDocumentados": [
-        "200",
-        "401",
-        "429"
-      ],
+      "statusDocumentados": ["200", "401", "429"],
       "possuiRequestBody": false
     }
   ],
@@ -195,10 +109,7 @@
     },
     "administrador": {
       "type": "string",
-      "enum": [
-        "true",
-        "false"
-      ],
+      "enum": ["true", "false"],
       "example": "true"
     },
     "_idUsuario": {
@@ -253,12 +164,7 @@
     },
     "requestBodyUsuarios": {
       "type": "object",
-      "required": [
-        "nome",
-        "email",
-        "password",
-        "administrador"
-      ],
+      "required": ["nome", "email", "password", "administrador"],
       "additionalProperties": false,
       "properties": {
         "nome": {
@@ -277,10 +183,7 @@
     },
     "requestBodyLogin": {
       "type": "object",
-      "required": [
-        "email",
-        "password"
-      ],
+      "required": ["email", "password"],
       "additionalProperties": false,
       "properties": {
         "email": {
@@ -293,12 +196,7 @@
     },
     "requestBodyProduto": {
       "type": "object",
-      "required": [
-        "nome",
-        "preco",
-        "descricao",
-        "quantidade"
-      ],
+      "required": ["nome", "preco", "descricao", "quantidade"],
       "additionalProperties": false,
       "properties": {
         "nome": {
@@ -317,9 +215,7 @@
     },
     "requestBodyCarrinho": {
       "type": "object",
-      "required": [
-        "produtos"
-      ],
+      "required": ["produtos"],
       "additionalProperties": false,
       "properties": {
         "produtos": {
@@ -327,10 +223,7 @@
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": [
-              "idProduto",
-              "quantidade"
-            ],
+            "required": ["idProduto", "quantidade"],
             "additionalProperties": false,
             "properties": {
               "idProduto": {
