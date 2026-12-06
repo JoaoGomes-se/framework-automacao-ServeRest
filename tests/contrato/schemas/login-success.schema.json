@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Resposta de login bem-sucedido",
+  "type": "object",
+  "required": ["message", "authorization"],
+  "properties": {
+    "message": { "const": "Login realizado com sucesso" },
+    "authorization": { "type": "string", "pattern": "^Bearer\\s+.+$" }
+  },
+  "additionalProperties": false
+}
