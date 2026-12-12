@@ -3,6 +3,7 @@ const CONFIG_ENV_KEYS = [
   "NODE_ENV",
   "BASE_URL",
   "REQUEST_TIMEOUT",
+  "SLOW_REQUEST_THRESHOLD_MS",
   "LOG_LEVEL",
   "ADMIN_EMAIL",
   "ADMIN_PASSWORD",
@@ -43,5 +44,17 @@ describe("Configuração da API", () => {
     const apiConfig = loadApiConfig();
 
     expect(apiConfig.BASE_URL).toBe("https://serverest.dev");
+  });
+
+  it("usa o limite padrão de requisição lenta quando não definido no ambiente", () => {
+    const apiConfig = loadApiConfig();
+
+    expect(apiConfig.SLOW_REQUEST_THRESHOLD_MS).toBe(2000);
+  });
+
+  it("usa o limite de requisição lenta definido no ambiente", () => {
+    const apiConfig = loadApiConfig({ SLOW_REQUEST_THRESHOLD_MS: "1500" });
+
+    expect(apiConfig.SLOW_REQUEST_THRESHOLD_MS).toBe(1500);
   });
 });

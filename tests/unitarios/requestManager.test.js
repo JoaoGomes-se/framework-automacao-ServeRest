@@ -1,10 +1,15 @@
 const RequestManager = require("../../src/core/requestManager");
-const { BASE_URL, TIMEOUT } = require("../../src/config/api");
+const { BASE_URL, TIMEOUT, SLOW_REQUEST_THRESHOLD_MS } = require("../../src/config/api");
+const { logger } = require("../../src/core/logger");
 
 //Testes Unitários do RequestManager (Núcleo HTTP e Singleton)
 describe("Testes Unitários do RequestManager", () => {
   beforeEach(() => {
     RequestManager.resetInstance();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   afterAll(() => {
@@ -40,6 +45,7 @@ describe("Testes Unitários do RequestManager", () => {
 
     expect(manager.baseUrl).toBe(BASE_URL);
     expect(manager.timeoutMs).toBe(TIMEOUT);
+    expect(manager.slowRequestThresholdMs).toBe(SLOW_REQUEST_THRESHOLD_MS);
     expect(manager.defaultHeaders).toEqual({
       "Content-Type": "application/json",
       Accept: "application/json",
@@ -81,5 +87,45 @@ describe("Testes Unitários do RequestManager", () => {
     const req = manager.get("/produtos");
 
     expect(req.header.Authorization).toBeUndefined();
+  });
+
+  it("Deve registrar alerta específico no logger quando receber status 429 com Retry-After", () => {
+    const logSpy = jest.spyOn(logger, "log").mockImplementation(() => {});
+    const manager = RequestManager.getInstance();
+    const req = manager.get("/usuarios");
+
+    req.emit("response", { status: 429, headers: { "retry-after": "5" } });
+
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        level: "warn",
+        module: "usuarios",
+        message: expect.stringContaining("Rate limit atingido (HTTP 429)"),
+      })
+    );
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: expect.stringContaining("Retry-After: 5"),
+      })
+    );
+  });
+
+  it("Deve registrar alerta no logger quando a requisição ultrapassar o limite de lentidão", () => {
+    const logSpy = jest.spyOn(logger, "log").mockImplementation(() => {});
+    const dateSpy = jest.spyOn(Date, "now").mockReturnValueOnce(1000).mockReturnValueOnce(3500);
+
+    const manager = RequestManager.getInstance();
+    const req = manager.get("/produtos");
+
+    req.emit("response", { status: 200, headers: {} });
+
+    expect(dateSpy).toHaveBeenCalledTimes(2);
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        level: "warn",
+        module: "produtos",
+        message: expect.stringContaining("Requisição lenta detectada em GET /produtos: 2500ms"),
+      })
+    );
   });
 });

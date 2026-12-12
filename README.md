@@ -4,7 +4,7 @@ Framework de automação de testes de API da [ServeRest](https://serverest.dev),
 
 ## Tecnologias
 
-Node.js, Jest, ESLint e Prettier.
+Node.js, Jest, Supertest, Ajv, Winston, ESLint e Prettier.
 
 ## Arquitetura
 
@@ -21,14 +21,15 @@ Detalhes e diagrama em [docs/arquitetura.md](docs/arquitetura.md).
 
 ## Organização dos testes
 
-| Tipo       | Pasta              | Arquivos atuais                                                                                              |
-| ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Unitários  | `tests/unitarios`  | `apiConfig.test.js`, `context.test.js`, `logger.test.js`, `requestManager.test.js`, `utils.test.js`          |
-| Funcionais | `tests/funcionais` | `01_login.test.js`, `02_usuarios.test.js`, `03_produtos.test.js`, `getUsuarios.test.js`, `postLogin.test.js` |
-| Contrato   | `tests/contrato`   | Ainda sem testes; pasta reservada para validações de contrato                                                |
-| Integração | `tests/integracao` | `04_carrinhos.test.js`                                                                                       |
+| Tipo       | Pasta              | Arquivos atuais                                                                                                         |
+| ---------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Unitários  | `tests/unitarios`  | `apiConfig.test.js`, `context.test.js`, `logger.test.js`, `requestManager.test.js`, `services.test.js`, `utils.test.js` |
+| Funcionais | `tests/funcionais` | `01_login.test.js`, `02_usuarios.test.js`, `03_produtos.test.js`, `getUsuarios.test.js`, `postLogin.test.js`            |
+| Contrato   | `tests/contrato`   | `api.contract.test.js`, `schemas.js`, `schemaValidator.js`                                                              |
+| Integração | `tests/integracao` | `04_carrinhos.test.js`                                                                                                  |
+| E2E        | `tests/e2e`        | `fluxoCompraCompleto.test.js`                                                                                           |
 
-Os testes unitários não chamam a API. Os testes funcionais e de integração usam a ServeRest configurada em `BASE_URL` (por padrão, `https://serverest.dev`). Os scripts por tipo usam `--runInBand` para executar sequencialmente.
+Os testes unitários não chamam a API. Os testes funcionais, de contrato, de integração e E2E usam a ServeRest configurada em `BASE_URL` (por padrão, `https://serverest.dev`). O `RequestManager` registra nos logs alertas de limite de taxa (`HTTP 429`) e de requisições acima do limite `SLOW_REQUEST_THRESHOLD_MS` (padrão `2000` ms). Os scripts por tipo usam `--runInBand` para executar sequencialmente.
 
 ## Como executar
 
@@ -41,6 +42,10 @@ npm run test:unit
 npm run test:funcional
 npm run test:contrato
 npm run test:integracao
+npm run test:e2e
+npm run test:smoke
+npm run test:coverage
+npm run schema:update
 ```
 
 ## Qualidade de código

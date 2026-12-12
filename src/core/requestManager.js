@@ -1,5 +1,5 @@
 const request = require("supertest");
-const { BASE_URL, TIMEOUT } = require("../config/api");
+const { BASE_URL, TIMEOUT, SLOW_REQUEST_THRESHOLD_MS } = require("../config/api");
 const { logger } = require("./logger");
 
 class RequestManager {
@@ -13,6 +13,7 @@ class RequestManager {
     }
     this.baseUrl = BASE_URL;
     this.timeoutMs = TIMEOUT;
+    this.slowRequestThresholdMs = SLOW_REQUEST_THRESHOLD_MS;
     this.authToken = null;
     this.defaultHeaders = {
       "Content-Type": "application/json",
@@ -63,6 +64,24 @@ class RequestManager {
         module: modulo,
         message: `${method} ${endpoint} finalizado com status ${res.status} em ${duration}ms`,
       });
+
+      if (res.status === 429) {
+        const retryAfter = res.headers && res.headers["retry-after"];
+        const retryInfo = retryAfter ? ` | Retry-After: ${retryAfter}` : "";
+        logger.log({
+          level: "warn",
+          module: modulo,
+          message: `Rate limit atingido (HTTP 429) em ${method} ${endpoint} após ${duration}ms${retryInfo}`,
+        });
+      }
+
+      if (duration > this.slowRequestThresholdMs) {
+        logger.log({
+          level: "warn",
+          module: modulo,
+          message: `Requisição lenta detectada em ${method} ${endpoint}: ${duration}ms (limite: ${this.slowRequestThresholdMs}ms)`,
+        });
+      }
     });
 
     return req;
