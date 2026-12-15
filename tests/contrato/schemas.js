@@ -58,7 +58,7 @@ module.exports = {
         properties: {
           _id: { type: "string" },
           nome: { type: "string" },
-          email: { type: "string", format: "email" },
+          email: { type: "string" },
           password: { type: "string" },
           administrador: { enum: ["true", "false"] },
         },
