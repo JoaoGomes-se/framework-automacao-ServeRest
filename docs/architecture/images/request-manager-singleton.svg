@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+  <title id="title">Singleton do RequestManager</title><desc id="desc">Serviços solicitam getInstance; o RequestManager cria uma única instância sob demanda e retorna a mesma instância em chamadas seguintes.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+  <rect width="1100" height="500" rx="18" fill="#f8fafc"/><text x="42" y="52" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="#0f172a">Singleton · RequestManager</text><text x="42" y="80" font-family="Segoe UI,Arial" font-size="14" fill="#64748b">Instância criada sob demanda e compartilhada pelos serviços.</text>
+  <g font-family="Segoe UI,Arial">
+    <rect x="75" y="140" width="210" height="90" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/><text x="105" y="177" font-size="18" font-weight="700" fill="#0f172a">Serviço</text><text x="105" y="203" font-size="14" fill="#475569">Auth / User / Product / Cart</text>
+    <rect x="440" y="115" width="250" height="140" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><text x="472" y="154" font-size="18" font-weight="700" fill="#1e3a8a">RequestManager</text><text x="472" y="184" font-size="14" fill="#334155">instance privada estática</text><text x="472" y="208" font-size="14" fill="#334155">getInstance()</text><text x="472" y="232" font-size="13" fill="#64748b">construtor impede duplicata</text>
+    <rect x="850" y="140" width="190" height="90" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/><text x="880" y="177" font-size="18" font-weight="700" fill="#0f172a">Supertest</text><text x="880" y="203" font-size="14" fill="#475569">requisição HTTP</text>
+    <path d="M285 165 H430" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><text x="318" y="151" font-size="13" fill="#475569">getInstance()</text>
+    <path d="M430 215 H295" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><text x="317" y="238" font-size="13" fill="#475569">instância única</text>
+    <path d="M690 185 H840" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><text x="720" y="171" font-size="13" fill="#475569">get / post / put / delete</text>
+    <rect x="150" y="330" width="800" height="105" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="180" y="365" font-size="16" font-weight="700" fill="#0f172a">Comportamento</text><text x="180" y="393" font-size="14" fill="#475569">1. Se não existe, cria e guarda a instância.  2. Se já existe, devolve a mesma referência.</text><text x="180" y="417" font-size="14" fill="#475569">resetInstance() limpa a referência para isolamento nos testes; não faz parte do fluxo normal.</text>
+  </g>
+</svg>

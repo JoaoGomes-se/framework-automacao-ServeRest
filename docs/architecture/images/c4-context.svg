@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">C4 — Contexto do framework ServeRest</title>
+  <desc id="desc">Pessoa de QA executa o framework, que conversa por HTTP com a API ServeRest e lê configurações e grava relatórios localmente.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+  <rect width="1100" height="430" rx="18" fill="#f8fafc"/>
+  <text x="44" y="52" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="#0f172a">C4 · Contexto do sistema</text>
+  <text x="44" y="78" font-family="Segoe UI,Arial" font-size="14" fill="#64748b">Framework cliente de testes; a ServeRest é um sistema externo.</text>
+  <g font-family="Segoe UI,Arial">
+    <rect x="55" y="155" width="225" height="120" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="78" y="191" font-size="17" font-weight="700" fill="#0f172a">Pessoa de QA</text><text x="78" y="220" font-size="14" fill="#475569">Executa e mantém</text><text x="78" y="241" font-size="14" fill="#475569">os cenários de teste</text>
+    <rect x="420" y="130" width="280" height="170" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="449" y="174" font-size="18" font-weight="700" fill="#1e3a8a">Framework de automação</text><text x="449" y="205" font-size="14" fill="#334155">Jest + serviços + RequestManager</text><text x="449" y="230" font-size="14" fill="#334155">Valida respostas e fluxos HTTP</text><text x="449" y="268" font-size="13" fill="#64748b">Node.js · Supertest</text>
+    <rect x="820" y="155" width="225" height="120" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="844" y="191" font-size="17" font-weight="700" fill="#9a3412">API ServeRest</text><text x="844" y="220" font-size="14" fill="#475569">Sistema externo</text><text x="844" y="241" font-size="14" fill="#475569">BASE_URL configurável</text>
+    <rect x="420" y="345" width="280" height="58" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="449" y="370" font-size="14" font-weight="700" fill="#334155">Ambiente local / CI</text><text x="449" y="390" font-size="12" fill="#64748b">Variáveis · logs · relatórios</text>
+    <path d="M280 210 H410" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><text x="307" y="196" font-size="12" fill="#475569">executa / analisa</text>
+    <path d="M700 190 H810" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><text x="724" y="176" font-size="12" fill="#475569">requisições HTTP</text>
+    <path d="M810 240 H710" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><text x="732" y="260" font-size="12" fill="#475569">respostas HTTP</text>
+    <path d="M560 300 V335" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><text x="575" y="325" font-size="12" fill="#475569">lê / grava</text>
+  </g>
+</svg>
