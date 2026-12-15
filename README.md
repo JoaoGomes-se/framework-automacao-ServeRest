@@ -10,14 +10,14 @@ Node.js, Jest, Supertest, Ajv, Winston, ESLint e Prettier.
 
 O projeto é dividido em quatro camadas. Cada camada só conhece a que está logo abaixo dela.
 
-| Camada       | Pasta          | Responsabilidade                   |
-| ------------ | -------------- | ---------------------------------- |
-| Testes       | `tests`        | Cenários e asserções               |
-| Serviços     | `src/services` | Operações de negócio da API        |
-| Núcleo       | `src/core`     | Request Manager, logger e contexto |
-| Configuração | `src/config`   | Ambientes e dados                  |
+| Camada | Pastas | Responsabilidade |
+| --- | --- | --- |
+| Testes | `tests/` | Cenários e asserções |
+| Serviços e lógica de negócio | `src/services/` | Operações para login, usuários, produtos e carrinhos |
+| Cliente HTTP | `src/core/requestManager.js` | Requisições via Supertest e configuração HTTP |
+| Utilitários, configuração e dados | `src/helpers/`, `src/config/`, `src/data/`, `src/core/context.js`, `src/core/logger.js` | Dados, ambiente, contexto e logging |
 
-Detalhes e diagrama em [docs/arquitetura.md](docs/arquitetura.md).
+Diagramas C4, UML e visão das quatro camadas em [docs/architecture](docs/architecture/README.md). Decisões de arquitetura em [docs/adr](docs/adr/README.md).
 
 ## Organização dos testes
 
