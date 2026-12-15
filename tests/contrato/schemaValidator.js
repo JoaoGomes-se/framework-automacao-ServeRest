@@ -1,4 +1,5 @@
 const Ajv = require("ajv");
+const { SchemaValidationError } = require("../../src/core/errors");
 
 const ajv = new Ajv({ allErrors: true, jsonPointers: true });
 
@@ -20,7 +21,9 @@ function expectResponseSchema(response, schema, label) {
   const details = result.errors.map((error) => `${error.path} ${error.message}`).join("; ");
 
   if (!result.valid) {
-    throw new Error(`${label} não corresponde ao esquema: ${details}`);
+    throw new SchemaValidationError(`${label} não corresponde ao esquema: ${details}`, {
+      errors: result.errors,
+    });
   }
 }
 
